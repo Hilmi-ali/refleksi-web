@@ -143,6 +143,77 @@
           font-size: 18px;
         }
       }
+      /* MODAL */
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 999;
+      }
+
+      .modal.show {
+        display: flex;
+      }
+
+      .modal-content {
+        background: white;
+        padding: 30px;
+        border-radius: 18px;
+        text-align: center;
+        width: 90%;
+        max-width: 360px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        animation: pop 0.3s ease;
+      }
+
+      .modal-content .icon {
+        font-size: 48px;
+        margin-bottom: 10px;
+      }
+
+      .modal-content h3 {
+        font-size: 20px;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+      .modal-content .nama {
+        text-align: right;
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 16px;
+        font-style: italic;
+        letter-spacing: 0.5px;
+      }
+
+      .modal-content p {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+
+      .modal-content button {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 12px 18px;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      @keyframes pop {
+        from {
+          transform: scale(0.9);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
     </style>
   </head>
 
@@ -151,7 +222,9 @@
       <div class="card">
         <div class="header">
           <h2>Refleksi Pembelajaran</h2>
-          <p>Isi dengan jujur dan sopan sesuai pengalaman belajar hari ini.</p>
+          <p>
+            Isi dengan jujur dan sopan sesuai pengalaman belajar pada mapel ini.
+          </p>
         </div>
 
         <div class="form-group">
@@ -161,18 +234,14 @@
 
         <div class="form-group">
           <label>Mata Pelajaran</label>
-          <input
-            type="text"
-            id="mapel"
-            placeholder="Contoh: Administrasi Sistem Jaringan"
-          />
+          <input type="text" id="mapel" placeholder="Contoh: AIJ" />
         </div>
 
         <div class="form-group">
           <label>Refleksi</label>
           <textarea
             id="paham"
-            placeholder="Tuliskan refleksi atau masukan Anda..."
+            placeholder="Tuliskan refleksi, masukan atau pesan pesan Anda untuk sekolah dan guru.... "
           ></textarea>
         </div>
 
@@ -184,7 +253,13 @@
     <script>
       const URL =
         "https://script.google.com/macros/s/AKfycbwq8mqidogV4iA-jft17WBkTESuuGbVontixO5n079661sb6wI636f-OQ8COZFtyHmU/exec";
+      function tampilkanModal() {
+        document.getElementById("successModal").classList.add("show");
+      }
 
+      function tutupModal() {
+        document.getElementById("successModal").classList.remove("show");
+      }
       function kirim() {
         const kelas = document.getElementById("kelas").value.trim();
         const mapel = document.getElementById("mapel").value.trim();
@@ -207,11 +282,10 @@
         })
           .then((res) => res.json())
           .then(() => {
-            notif.innerText = "Refleksi berhasil dikirim.";
-            notif.className = "success";
             document
               .querySelectorAll("input,textarea")
               .forEach((el) => (el.value = ""));
+            tampilkanModal();
           })
           .catch(() => {
             notif.innerText = "Terjadi kesalahan. Coba lagi.";
@@ -223,5 +297,21 @@
           });
       }
     </script>
+    <!-- Modal Success -->
+    <div id="successModal" class="modal">
+      <div class="modal-content">
+        <div class="icon">✅</div>
+        <h3>Refleksi Terkirim</h3>
+        <p>
+          Terima kasih sudah mengisi refleksi.<br /><strong
+            style="color: black"
+          >
+            Terus berjuang dan jangan menyerah👍</strong
+          >
+        </p>
+        <p class="nama">Hilmi H.A.</p>
+        <button onclick="tutupModal()">Tutup</button>
+      </div>
+    </div>
   </body>
 </html>
